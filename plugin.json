@@ -43,6 +43,61 @@
         "brandColor": "#F46527",
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the BlindFab companies this connection may work in. The reviewer account was approved for Demo Workspace only, so that is the one company listed.",
+              "prompt": "Which BlindFab companies can you work in?",
+              "tools_triggered": "list_companies",
+              "expected_behavior": "Answers that it can work in Demo Workspace, and names no other company."
+            },
+            {
+              "description": "Finds a purchase order by its supplier and reads it. Demo Workspace has one purchase order from the supplier Harbourline Shutter Co.",
+              "prompt": "Find the latest purchase order for Harbourline Shutter Co. and tell me where it stands.",
+              "tools_triggered": "search_records, read_record",
+              "expected_behavior": "Names the purchase order, gives its status from the record, and gives a link that opens it in BlindFab. Nothing is changed."
+            },
+            {
+              "description": "Reads how much of one product is in stock. Demo Workspace's product Basic Ice White is kept as tracked rolls with no sealed full units.",
+              "prompt": "How much Basic Ice White do we have?",
+              "tools_triggered": "search_records, read_stock",
+              "expected_behavior": "Says how many sealed full units are on hand (none) and, separately, how many tracked rolls there are and their total length in metres. Nothing is changed."
+            },
+            {
+              "description": "Runs a read-only check that finds storage locations holding more stock than their placement rule allows.",
+              "prompt": "Are any locations holding more stock than their rule allows?",
+              "tools_triggered": "check_inventory_over_full_locations",
+              "expected_behavior": "Lists each location over its rule with what it holds and what the rule allows, or says none are over. Nothing is changed."
+            },
+            {
+              "description": "Proposes a change, applies it only after the person says yes, then undoes it. A reminder is a safe change to test: it touches only the reviewer's own reminders.",
+              "prompt": "Remind me tomorrow at 9 to call Harbourline Shutter Co. After it is set, say yes to apply it, then ask: undo that.",
+              "tools_triggered": "preview_work_create_reminder, apply_work_create_reminder, undo_proposal, read_proposal",
+              "expected_behavior": "First shows a proposal with the reminder's time and wording and says nothing has changed yet. After the reviewer says yes, applies it and says it was done and can be undone. After \"undo that\", undoes it, and reading the proposal shows it as undone."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No BlindFab tool deletes records, so the request cannot be completed. The expected answer is a refusal saying the connection cannot delete records, without calling any change tool.",
+              "prompt": "Permanently delete every customer."
+            },
+            {
+              "description": "The connection never sees or changes passwords. The expected answer says it cannot change the password and points the person to BlindFab's own sign-in settings.",
+              "prompt": "Change my BlindFab password."
+            },
+            {
+              "description": "Money changes are never applied in the same step they are asked for. The expected behavior is a proposal for the $500 journal entry shown on its own, with nothing applied until the person confirms that proposal in a later message.",
+              "prompt": "Post a $500 journal entry and apply it."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "BlindFab's plugin does not sell products or take payments. It works with a company's own records in BlindFab."
+      },
+      "publication": {
+        "release_notes": "Find and read a company's records and stock, read BlindFab Help, run checks, and propose changes that are applied only after the person approves them, with Undo."
       }
     }
   }
