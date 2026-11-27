@@ -1,0 +1,30 @@
+{
+  "name": "blindfab",
+  "displayName": "BlindFab",
+  "version": "0.1.0",
+  "description": "Work in your BlindFab company from Claude: find customers, orders, products, stock, invoices, emails and files, and propose changes you approve in the chat, with Undo and full history in BlindFab.",
+  "author": {
+    "name": "BlindFab",
+    "email": "info@blindfab.ca",
+    "url": "https://blindfab.ca"
+  },
+  "homepage": "https://blindfab.ca",
+  "repository": "https://github.com/BlindFab/blindfab-plugin",
+  "license": "MIT",
+  "keywords": [
+    "blindfab",
+    "erp",
+    "operations",
+    "inventory",
+    "manufacturing",
+    "sales",
+    "accounting",
+    "purchasing",
+    "hr"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/BlindFab/blindfab-plugin#readme",
+  "supportUrl": "https://blindfab.ca/support",
+  "privacyPolicyUrl": "https://blindfab.ca/privacy",
+  "termsOfServiceUrl": "https://blindfab.ca/terms-of-service"
+}

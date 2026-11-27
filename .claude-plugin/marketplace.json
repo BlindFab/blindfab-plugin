@@ -1,0 +1,18 @@
+{
+  "name": "blindfab",
+  "owner": {
+    "name": "BlindFab",
+    "email": "info@blindfab.ca"
+  },
+  "metadata": {
+    "description": "BlindFab's plugin for Claude."
+  },
+  "plugins": [
+    {
+      "name": "blindfab",
+      "source": "./",
+      "description": "Work in your BlindFab company from Claude: find records and propose changes you approve in the chat.",
+      "category": "productivity"
+    }
+  ]
+}

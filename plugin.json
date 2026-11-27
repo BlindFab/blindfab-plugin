@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blindfab",
+  "version": "0.1.0",
+  "description": "Work in your BlindFab company from ChatGPT or Codex: find customers, orders, products, stock, invoices, emails and files, and propose changes you approve in the chat, with Undo and full history in BlindFab.",
+  "author": {
+    "name": "BlindFab",
+    "email": "info@blindfab.ca",
+    "url": "https://blindfab.ca"
+  },
+  "homepage": "https://blindfab.ca",
+  "repository": "https://github.com/BlindFab/blindfab-plugin",
+  "license": "MIT",
+  "keywords": [
+    "blindfab",
+    "erp",
+    "operations",
+    "inventory",
+    "manufacturing",
+    "sales",
+    "accounting",
+    "purchasing",
+    "hr"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BlindFab",
+        "shortDescription": "Run your company from chat",
+        "longDescription": "BlindFab is business software for custom window covering companies. It runs a company's sales, quotes and orders, products and inventory, manufacturing, purchasing, accounting, people and HR, and its email, texts and calls. Connect BlindFab to find and read your company's records, read BlindFab Help, and run checks that find problems in your records.\n\nWhen you ask for a change, BlindFab prepares a proposal that shows each record with its value before and after. Nothing changes until you confirm it in the chat. Most changes can be undone from the chat or in BlindFab, and every change shows in your company's history as made by you, using the AI app.\n\nYou work with exactly your own BlindFab permissions, only in the companies you pick when you connect, and only in companies whose owner has allowed outside AI apps. Your company's AI privacy settings apply here too. The connection never permanently deletes anything and never sees passwords. Changes to money, sign-offs, roles and permissions, and messages to people outside the company are always proposed on their own, so you approve each one separately.",
+        "developerName": "BlindFab",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://blindfab.ca",
+        "privacyPolicyURL": "https://blindfab.ca/privacy",
+        "termsOfServiceURL": "https://blindfab.ca/terms-of-service",
+        "supportURL": "https://blindfab.ca/support",
+        "defaultPrompt": [
+          "What's the latest on our open orders, and which ones are waiting on us?",
+          "Find locations holding more stock than their rule allows and suggest a fix.",
+          "Set a reminder for tomorrow at 9 to call back the customer who emailed about a late delivery."
+        ],
+        "brandColor": "#F46527",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/composer-icon.svg"
+      }
+    }
+  }
+}

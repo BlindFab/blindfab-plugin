@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blindfab": {
+      "type": "http",
+      "url": "https://app.blindfab.ca/api/public/mcp"
+    }
+  }
+}
