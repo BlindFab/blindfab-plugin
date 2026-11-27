@@ -13,15 +13,18 @@ records and make changes from the chat.
 - Ask how something works in BlindFab and get the steps from BlindFab's own Help.
 - Run checks that find problems in your records, with the fix each one suggests.
 - Ask for a change. BlindFab prepares a proposal showing each record before and after, and nothing
-  changes until you confirm it in the chat. Most changes can be undone from the chat or in BlindFab.
+  changes until you confirm it in the chat, unless your company lets its AI make that kind of change
+  on its own. Money leaving the company, and people and access, always wait for you. Most changes
+  can be undone from the chat or in BlindFab.
 
 ## What is in this plugin
 
 - **The BlindFab connector**, at `https://app.blindfab.ca/api/public/mcp`. It is BlindFab's own
   server. You sign in to BlindFab when you connect, and you pick the companies the app may use.
-- **Skills** that teach the AI how to work in BlindFab: the look, preview, confirm and apply steps
-  for every change (each change has its own preview and apply tool), and guidance for company setup, daily work, sales, inventory, accounting and
-  messages.
+- **Skills** that teach the AI how to work in BlindFab: the find, look, propose, confirm and apply
+  steps for every change, and guidance for company setup, daily work, sales, inventory, accounting
+  and messages. In Claude a small set of tools reaches every change by its id; in ChatGPT, Codex
+  and other apps each change has its own preview and apply tool.
 
 The plugin contains no code that runs on your computer. Everything it reads or changes goes between
 your AI app and BlindFab's server, signed in as you.

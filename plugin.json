@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "blindfab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Work in your BlindFab company from ChatGPT or Codex: find customers, orders, products, stock, invoices, emails and files, and propose changes you approve in the chat, with Undo and full history in BlindFab.",
   "author": {
     "name": "BlindFab",
@@ -98,7 +98,7 @@
         "commerce_description": "BlindFab's plugin does not sell products or take payments. It works with a company's own records in BlindFab."
       },
       "publication": {
-        "release_notes": "Find and read a company's records and stock, read BlindFab Help, run checks, and propose changes that are applied only after the person approves them, with Undo."
+        "release_notes": "Skills now name each change by its id, so the same skills serve Claude's small fixed tool set and ChatGPT's tool per change. Changes still wait for the person's approval in the chat unless the company lets its AI go ahead, with Undo."
       }
     }
   }

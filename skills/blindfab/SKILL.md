@@ -1,6 +1,6 @@
 ---
 name: blindfab
-description: Use whenever the person asks about their BlindFab company or wants something done in BlindFab, such as finding a customer, order, quote, product, stock, invoice, bill, email, text, call, file or note, changing a setting, posting in the books, or setting up a company. Explains how the BlindFab tools fit together, how a change is proposed, approved and undone, and what the connection will never do. Read it before the first BlindFab tool call in a conversation.
+description: Use whenever the person asks about their BlindFab company or wants something done in BlindFab, such as finding a customer, order, quote, product, stock, invoice, bill, email, text, call, file or note, changing a setting, posting in the books, or setting up a company. Explains how the BlindFab tools fit together, how a change is found, proposed, approved and undone, and what the connection will never do. Read it before the first BlindFab tool call in a conversation.
 ---
 
 # Working in BlindFab
@@ -47,31 +47,54 @@ company has not allowed outside AI apps, or the person's role cannot connect one
 - `read_help` answers "how do I…" questions from BlindFab's own Help. Use it when the person wants
   to do something in the BlindFab app themselves, or when you cannot make the change for them.
 
-## Making a change: look, preview, confirm, apply
+## Making a change: find, look, propose, confirm, apply
 
-Nothing in BlindFab changes until the person approves it in this chat.
+Nothing in BlindFab changes until the person approves it in this chat, unless the company has let
+its AI make that kind of change on its own in that module. Then the answer says the change was
+already applied, and it can still be undone. Money leaving the company, and changes to people and
+access, always wait for the person's approval.
 
-Every change BlindFab can make from here has its own pair of tools: a preview tool whose name
-starts with "preview_" and an apply tool whose name starts with "apply_", followed by the same
-action name. For example `preview_work_create_reminder` and `apply_work_create_reminder`. Only the
-tools that exist can be used; never invent a change or a field.
+Every change has an id made of its module and its name, such as `work.create-reminder`. How you
+reach it depends on the app. Look at which BlindFab tools this connection offers.
 
-1. **Look first.** Call the action's preview tool with no values. It answers today's values and the
+**If the connection offers `find_actions`** (Claude), every change is reached by its id:
+
+1. **Find it.** Call `find_actions` with a module (such as `accounting` or `inventory`), a few
+   words describing the change, or both. Each change comes with its id, its fields and how it is
+   approved. Use only the changes and field names it gives; never invent a change or a field.
+2. **Look first.** Call `look_up_action` with the change's id. It answers today's values and the
    choices the person may pick from (accounts, profiles, mailboxes). For a change about one record
-   (an employee, a rule, a bill), pass words naming it in the "about" field. If more than one record matches,
-   ask which.
-2. **Preview.** Call the same preview tool with the values the person asked for. Send only those
-   values, and keep everything else as it is. If a detail is missing (an amount, a date, which
-   account), ask for it instead of guessing. A preview writes only a proposal.
-3. **Show the proposal.** Tell the person, in plain words, what will change: each record, the value
-   before and the value after. Mention anything the proposal says about what it will affect.
-4. **Wait for a clear yes** to that proposal. Then call the matching apply tool with the proposal's
-   id. A yes to one proposal never covers another one. If the person changes their mind, preview
-   again.
-5. **Report what happened** and that it can be undone, unless it sent a message.
+   (an employee, a rule, a bill), pass words naming it as "about". If more than one record
+   matches, ask which.
+3. **Propose.** Call `propose_change` with the id and the values the person asked for. A change
+   that sends a message outside the company is proposed with `propose_message` instead.
+4. **Apply after a yes.** Call `apply_proposal` with the proposal's id, or `send_proposal` for a
+   message.
 
-If time has passed since the preview, call `read_proposal` before applying: a proposal can expire,
-or the record can change underneath it. When it has, preview again.
+**Otherwise** (ChatGPT, Codex and other apps), every change has its own pair of tools: a preview
+tool whose name starts with "preview_" and an apply tool whose name starts with "apply_", followed
+by the change's id with each dot and dash turned into an underscore. For example, the change
+`work.create-reminder` is `preview_work_create_reminder` and `apply_work_create_reminder`. Only the
+tools that exist can be used.
+
+1. **Look first.** Call the change's preview tool with no values. It answers today's values and the
+   choices, and takes "about" for a change about one record.
+2. **Preview.** Call the same preview tool with the values the person asked for.
+3. **Apply after a yes.** Call the matching apply tool with the proposal's id.
+
+Either way:
+
+- Send only the values the person asked to change, and keep everything else as it is. If a detail
+  is missing (an amount, a date, which account), ask for it instead of guessing. A proposal writes
+  only a proposal unless the company lets its AI go ahead.
+- **Show the proposal.** Tell the person, in plain words, what will change: each record, the value
+  before and the value after. Mention anything the proposal says about what it will affect.
+- **Wait for a clear yes** to that proposal before applying it. A yes to one proposal never covers
+  another one. If the person changes their mind, propose again.
+- **Report what happened** and that it can be undone, unless it sent a message.
+
+If time has passed since the proposal, call `read_proposal` before applying: a proposal can
+expire, or the record can change underneath it. When it has, propose again.
 
 Some changes are always proposed on their own, so the person approves each one separately: money,
 sign-offs, roles and permissions, and messages to people outside the company.
@@ -85,13 +108,15 @@ can never be taken back; an email has only BlindFab's few seconds to undo the se
 ## Checks
 
 Some modules have checks: reads that find problems in the company's records, each reported with
-its evidence and the fix it feeds. Each check is its own tool whose name starts with "check_", for
-example `check_inventory_over_full_locations`. A check changes nothing; a fix still goes through
-the same look, preview, confirm and apply steps.
+its evidence and the fix it feeds, such as `inventory.over-full-locations`. A check changes
+nothing; a fix still goes through the same find, look, propose, confirm and apply steps. Where the
+connection offers `find_actions`, it lists the checks and `run_check` runs one by its id.
+Otherwise each check is its own tool whose name starts with "check_", for example
+`check_inventory_over_full_locations`.
 
 ## When BlindFab can't do it from here
 
-The changes available grow over time. When no preview tool fits what the person wants, say that
+The changes available grow over time. When no change fits what the person wants, say that
 BlindFab can't make that change from here yet, then use `read_help` to tell them how to do it in
 the BlindFab app. Never get close with a different change that was not made for the job.
 
@@ -104,7 +129,9 @@ an Owner or Admin can change roles under **Settings → Roles**.
 - It never sees, sets or resets passwords.
 - It never works in a company that has turned outside AI apps off, or beyond the person's own
   permissions.
-- It never applies a change without the person's yes in this chat.
+- It never applies a change without the person's yes in this chat, unless the company has let its
+  AI make that kind of change on its own. Money leaving the company, and people and access, always
+  wait for the person.
 
 Each connection may make up to 600 requests an hour in each company. Plan bulk work so it fits.
 

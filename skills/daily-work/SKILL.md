@@ -26,13 +26,14 @@ company's AI privacy settings keep some kinds of records out, say the answer may
 
 ## Changes BlindFab can make from here today
 
-Each preview tool has a matching apply tool; use the ones that exist.
+Each change is named by its id; the `blindfab` skill says how to reach it in this app. Use only
+the changes that exist here.
 
-| Change                    | Preview tool                                   |
-| ------------------------- | ---------------------------------------------- |
-| Create Reminder           | `preview_work_create_reminder`                 |
-| Create Equipment Category | `preview_operations_create_equipment_category` |
-| Send to BlindFab Support  | `preview_support_handoff`                      |
+| Change                    | Change id                              |
+| ------------------------- | -------------------------------------- |
+| Create Reminder           | `work.create-reminder`                 |
+| Create Equipment Category | `operations.create-equipment-category` |
+| Send to BlindFab Support  | `support.handoff`                      |
 
 - **Reminders** need a title, a time and a time zone. Ask for the time if the person was vague
   ("tomorrow morning"), and use the company's time zone unless they say otherwise.

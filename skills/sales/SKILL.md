@@ -17,12 +17,13 @@ Read the `blindfab` skill first.
 
 ## Changes BlindFab can make from here today
 
-Each preview tool has a matching apply tool; use the ones that exist.
+Each change is named by its id; the `blindfab` skill says how to reach it in this app. Use only
+the changes that exist here.
 
-| Change                   | Preview tool                       |
-| ------------------------ | ---------------------------------- |
-| Sales Lead Capture       | `preview_sales_lead_capture`       |
-| Customer Portal Settings | `preview_customer_portal_settings` |
+| Change                   | Change id                  |
+| ------------------------ | -------------------------- |
+| Sales Lead Capture       | `sales.lead-capture`       |
+| Customer Portal Settings | `customer-portal.settings` |
 
 - **Sales Lead Capture** decides whether leads BlindFab's AI picks up are added automatically or held
   for someone to review, how sure it must be before adding one by itself, the target time for a
@@ -33,6 +34,6 @@ Each preview tool has a matching apply tool; use the ones that exist.
 
 ## When there is no action for it
 
-If the person wants to create or change a quote or an order and no preview tool exists for
+If the person wants to create or change a quote or an order and no change exists here for
 it, explain that it is done in BlindFab for now, use `read_help` for the steps, and link the customer
 or order you found.

@@ -19,26 +19,27 @@ Read the `blindfab` skill first.
 
 ## Finding and fixing over-full locations
 
-The check **Locations Holding More Than Their Rule Allows** (`check_inventory_over_full_locations`)
+The check **Locations Holding More Than Their Rule Allows** (`inventory.over-full-locations`)
 finds locations whose placement rule allows one product or one item but hold more.
 
 1. Run the check. It changes nothing.
 2. Show the person what it found: each location, what is in it and what the rule allows.
 3. If they want it fixed, the fix it feeds is **Keep the Newest Piece in Each Location**
-   (`preview_inventory_keep_newest_in_location`). Propose it only for the locations the check found and the
+   (`inventory.keep-newest-in-location`). Propose it only for the locations the check found and the
    person agreed to.
 4. Apply only after a yes. The person can undo it.
 
 ## Changes BlindFab can make from here today
 
-Each preview tool has a matching apply tool; use the ones that exist.
+Each change is named by its id; the `blindfab` skill says how to reach it in this app. Use only
+the changes that exist here.
 
-| Change                                 | Preview tool                                |
-| -------------------------------------- | ------------------------------------------- |
-| Product Naming                         | `preview_inventory_product_naming`          |
-| Placement Rule                         | `preview_inventory_placement_rule`          |
-| Keep the Newest Piece in Each Location | `preview_inventory_keep_newest_in_location` |
-| Kiosk Profile (warehouse)              | `preview_inventory_kiosk_profile`           |
+| Change                                 | Change id                           |
+| -------------------------------------- | ----------------------------------- |
+| Product Naming                         | `inventory.product-naming`          |
+| Placement Rule                         | `inventory.placement-rule`          |
+| Keep the Newest Piece in Each Location | `inventory.keep-newest-in-location` |
+| Kiosk Profile (warehouse)              | `inventory.kiosk-profile`           |
 
 - **Placement Rule** says whether each matching location holds one product or one item, which
   locations it covers, and whether it is on.

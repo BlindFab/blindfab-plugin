@@ -10,7 +10,7 @@ approved on its own.
 
 ## Before proposing anything in the books
 
-- Call the preview tool with no values to get the company's own accounts, bills and budgets. Never invent an account
+- Look up the change first to get the company's own accounts, bills and budgets. Never invent an account
   name or number; pick from the choices it returns, and ask when two could fit.
 - Confirm the amount, the date and the accounts with the person before proposing. If they gave no
   date, ask whether today is right.
@@ -19,19 +19,20 @@ approved on its own.
 
 ## Changes BlindFab can make from here today
 
-Each preview tool has a matching apply tool; use the ones that exist.
+Each change is named by its id; the `blindfab` skill says how to reach it in this app. Use only
+the changes that exist here.
 
-| Change                        | Preview tool                         | What it records                                                           |
-| ----------------------------- | ------------------------------------ | ------------------------------------------------------------------------- |
-| Journal Entry                 | `preview_accounting_journal_entry`   | One amount from a debit account to a credit account on a date             |
-| Move Lines to Another Account | `preview_accounting_reclassify`      | Existing ledger lines moved to another account, with a reason             |
-| Write Off Invoices            | `preview_accounting_write_off`       | Unpaid invoices written off to an account, with a reason                  |
-| Recurring Journal Entry       | `preview_accounting_recurring_entry` | An entry repeated weekly, monthly, quarterly or yearly                    |
-| Scheduled Entry               | `preview_accounting_scheduled_entry` | Pause, resume or end a recurring entry                                    |
-| Budget Figure                 | `preview_accounting_budget_figure`   | One account's budget amount for one month                                 |
-| Bill Payment                  | `preview_accounting_bill_payment`    | A payment against a supplier bill, paid from a bank, cash or card account |
-| Accounting Posting            | `preview_accounting_posting`         | Whether entries post to the ledger automatically                          |
-| Overdue Invoice Reminders     | `preview_accounting_reminders`       | Whether customers are emailed about overdue invoices, and when            |
+| Change                        | Change id                    | What it records                                                           |
+| ----------------------------- | ---------------------------- | ------------------------------------------------------------------------- |
+| Journal Entry                 | `accounting.journal-entry`   | One amount from a debit account to a credit account on a date             |
+| Move Lines to Another Account | `accounting.reclassify`      | Existing ledger lines moved to another account, with a reason             |
+| Write Off Invoices            | `accounting.write-off`       | Unpaid invoices written off to an account, with a reason                  |
+| Recurring Journal Entry       | `accounting.recurring-entry` | An entry repeated weekly, monthly, quarterly or yearly                    |
+| Scheduled Entry               | `accounting.scheduled-entry` | Pause, resume or end a recurring entry                                    |
+| Budget Figure                 | `accounting.budget-figure`   | One account's budget amount for one month                                 |
+| Bill Payment                  | `accounting.bill-payment`    | A payment against a supplier bill, paid from a bank, cash or card account |
+| Accounting Posting            | `accounting.posting`         | Whether entries post to the ledger automatically                          |
+| Overdue Invoice Reminders     | `accounting.reminders`       | Whether customers are emailed about overdue invoices, and when            |
 
 - **Bill Payment records** a payment in the books. It does not move money from a bank account.
   Ask how it was paid (cheque, bank transfer, credit card, cash or other) and for a reference such as
