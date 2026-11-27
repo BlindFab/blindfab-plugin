@@ -42,7 +42,7 @@
         ],
         "brandColor": "#F46527",
         "logo": "./assets/icon.png",
-        "composerIcon": "./assets/composer-icon.svg"
+        "composerIcon": "./assets/icon.png"
       }
     }
   }
