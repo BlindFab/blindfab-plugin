@@ -18,17 +18,17 @@ Read the `blindfab` skill first.
 
 Write the draft in the chat in the company's tone, and keep the facts to what the records say.
 
-Sending is a change like any other. If `find_actions` lists an action that sends the message, it is
+Sending is a change like any other. If a preview tool exists for sending the message, it is
 proposed on its own, the person approves it, and then:
 
 - an email keeps BlindFab's few seconds to undo the send, and after that it is gone;
 - a text message cannot be taken back at all.
 
-If `find_actions` lists no sending action, give the person the draft to send from BlindFab.
+If no sending tool exists, give the person the draft to send from BlindFab.
 
 ## Mail rules
 
-**Mail Rule Described in Words** (`mail.describe-rule`, module `mail`) sorts incoming email by a
+**Mail Rule Described in Words** (`preview_mail_describe_rule`) sorts incoming email by a
 description in plain words: "newsletters and promotions", "automatic delivery notices".
 
 - It needs the mailbox, a rule name, a description of the emails it is for, and what it does: mark

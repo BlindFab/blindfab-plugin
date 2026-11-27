@@ -9,7 +9,7 @@ records and make changes from the chat.
 ## What you can do
 
 - Find and read your company's records: customers, dealers, leads, quotes, orders, products, stock,
-  invoices, bills, emails, texts, calls, files and notes.
+  invoices, bills, emails, texts, calls, files and notes, and a product's stock on hand.
 - Ask how something works in BlindFab and get the steps from BlindFab's own Help.
 - Run checks that find problems in your records, with the fix each one suggests.
 - Ask for a change. BlindFab prepares a proposal showing each record before and after, and nothing
@@ -19,8 +19,8 @@ records and make changes from the chat.
 
 - **The BlindFab connector**, at `https://app.blindfab.ca/api/public/mcp`. It is BlindFab's own
   server. You sign in to BlindFab when you connect, and you pick the companies the app may use.
-- **Skills** that teach the AI how to work in BlindFab: the find, propose, confirm and apply steps
-  for every change, and guidance for company setup, daily work, sales, inventory, accounting and
+- **Skills** that teach the AI how to work in BlindFab: the look, preview, confirm and apply steps
+  for every change (each change has its own preview and apply tool), and guidance for company setup, daily work, sales, inventory, accounting and
   messages.
 
 The plugin contains no code that runs on your computer. Everything it reads or changes goes between

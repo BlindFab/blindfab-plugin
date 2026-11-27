@@ -12,31 +12,31 @@ used here.
 
 1. Ask what the person wants to set up, or what is not working the way they expect.
 2. Use `read_help` to learn how the feature works, so you can explain each setting in plain words.
-3. Call `find_actions` for the area's module and `look_up_action` to see today's values. Tell the
-   person what is set now before suggesting anything.
+3. Call the area's preview tool with no values to see today's values. Tell the person what is set
+   now before suggesting anything.
 4. Propose one area at a time, so each proposal is easy to read and to undo.
 
 ## Settings BlindFab can change from here today
 
-Always confirm with `find_actions`: the person may not have permission for all of these, and new
-ones are added over time.
+The person may not have permission for all of these, and new ones are added over time: use the
+preview tools that exist. Each has a matching apply tool.
 
-| Area                         | Module            | Action                                 |
-| ---------------------------- | ----------------- | -------------------------------------- |
-| Human Resources Settings     | `hr`              | `hr.settings`                          |
-| Recruiting Settings          | `recruiting`      | `recruiting.settings`                  |
-| Purchasing Settings          | `purchasing`      | `purchasing.settings`                  |
-| Sales Lead Capture           | `sales`           | `sales.lead-capture`                   |
-| Customer Portal Settings     | `customer-portal` | `customer-portal.settings`             |
-| Accounting Posting           | `accounting`      | `accounting.posting`                   |
-| Overdue Invoice Reminders    | `accounting`      | `accounting.reminders`                 |
-| Product Naming               | `inventory`       | `inventory.product-naming`             |
-| Placement Rule               | `inventory`       | `inventory.placement-rule`             |
-| Kiosk Profile (time clock)   | `hr`              | `hr.kiosk-profile`                     |
-| Kiosk Profile (warehouse)    | `inventory`       | `inventory.kiosk-profile`              |
-| Kiosk Profile (shop floor)   | `manufacturing`   | `manufacturing.kiosk-profile`          |
-| Mail Rule Described in Words | `mail`            | `mail.describe-rule`                   |
-| Create Equipment Category    | `operations`      | `operations.create-equipment-category` |
+| Area                         | Preview tool                                   |
+| ---------------------------- | ---------------------------------------------- |
+| Human Resources Settings     | `preview_hr_settings`                          |
+| Recruiting Settings          | `preview_recruiting_settings`                  |
+| Purchasing Settings          | `preview_purchasing_settings`                  |
+| Sales Lead Capture           | `preview_sales_lead_capture`                   |
+| Customer Portal Settings     | `preview_customer_portal_settings`             |
+| Accounting Posting           | `preview_accounting_posting`                   |
+| Overdue Invoice Reminders    | `preview_accounting_reminders`                 |
+| Product Naming               | `preview_inventory_product_naming`             |
+| Placement Rule               | `preview_inventory_placement_rule`             |
+| Kiosk Profile (time clock)   | `preview_hr_kiosk_profile`                     |
+| Kiosk Profile (warehouse)    | `preview_inventory_kiosk_profile`              |
+| Kiosk Profile (shop floor)   | `preview_manufacturing_kiosk_profile`          |
+| Mail Rule Described in Words | `preview_mail_describe_rule`                   |
+| Create Equipment Category    | `preview_operations_create_equipment_category` |
 
 ## Settings that send messages outside the company
 
@@ -50,7 +50,7 @@ so say that plainly in the proposal summary and make sure the person means it:
 
 ## People, roles and permissions
 
-If `find_actions` lists no action for inviting people, roles or permissions, use `read_help` and
+If no preview tool exists for inviting people, roles or permissions, use `read_help` and
 walk the person through **Settings → Members** and **Settings → Roles** in BlindFab. Changes to roles
 and permissions are always proposed on their own when they are available here.
 
