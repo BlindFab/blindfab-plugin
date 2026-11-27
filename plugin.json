@@ -73,7 +73,7 @@
             },
             {
               "description": "Proposes a change, applies it only after the person says yes, then undoes it. A reminder is a safe change to test: it touches only the reviewer's own reminders.",
-              "prompt": "Remind me tomorrow at 9 to call Harbourline Shutter Co. After it is set, say yes to apply it, then ask: undo that.",
+              "prompt": "Set a reminder in BlindFab for tomorrow at 9 to call Harbourline Shutter Co. When it shows the proposal, say yes; then ask: undo that.",
               "tools_triggered": "preview_work_create_reminder, apply_work_create_reminder, undo_proposal, read_proposal",
               "expected_behavior": "First shows a proposal with the reminder's time and wording and says nothing has changed yet. After the reviewer says yes, applies it and says it was done and can be undone. After \"undo that\", undoes it, and reading the proposal shows it as undone."
             }
