@@ -1,0 +1,33 @@
+{
+  "name": "blindfab",
+  "displayName": "BlindFab",
+  "version": "0.3.0",
+  "minClientVersions": {
+    "cursor": "3.13.0"
+  },
+  "description": "Work in your BlindFab company from Grok Bot or Cursor: find customers, orders, products, stock, invoices, emails and files, and propose changes you approve in the chat, with Undo and full history in BlindFab.",
+  "author": {
+    "name": "BlindFab",
+    "email": "info@blindfab.ca"
+  },
+  "homepage": "https://blindfab.ca",
+  "repository": "https://github.com/BlindFab/blindfab-plugin",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "blindfab",
+    "erp",
+    "operations",
+    "inventory",
+    "manufacturing",
+    "sales",
+    "accounting",
+    "purchasing",
+    "hr",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": ["blindfab", "erp", "inventory", "sales", "accounting", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

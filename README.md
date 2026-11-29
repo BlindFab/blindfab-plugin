@@ -1,4 +1,4 @@
-# BlindFab for Claude, ChatGPT and Codex
+# BlindFab for Claude, ChatGPT, Codex, Grok Bot and Cursor
 
 BlindFab is business software for custom window covering companies. It runs a company's
 operations: sales, quotes and orders, products and inventory,
@@ -23,8 +23,8 @@ records and make changes from the chat.
   server. You sign in to BlindFab when you connect, and you pick the companies the app may use.
 - **Skills** that teach the AI how to work in BlindFab: the find, look, propose, confirm and apply
   steps for every change, and guidance for company setup, daily work, sales, inventory, accounting
-  and messages. In Claude a small set of tools reaches every change by its id; in ChatGPT, Codex
-  and other apps each change has its own preview and apply tool.
+  and messages. In Claude a small set of tools reaches every change by its id; in ChatGPT, Codex,
+  Grok Bot, Cursor and other apps each change has its own preview and apply tool.
 
 The plugin contains no code that runs on your computer. Everything it reads or changes goes between
 your AI app and BlindFab's server, signed in as you.
@@ -48,6 +48,10 @@ as a plugin marketplace and install the `blindfab` plugin:
 ```
 
 **ChatGPT and Codex:** find BlindFab in the ChatGPT apps and plugins directory and connect it.
+
+**Grok Bot and Cursor:** find BlindFab in the plugin marketplace and install it, or add a custom
+connector of the kind Remote HTTPS with the server address `https://app.blindfab.ca/api/public/mcp`
+and no client id.
 
 Connecting opens BlindFab's sign-in. Sign in, tick the companies the app may work in, and approve.
 
