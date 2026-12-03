@@ -1,6 +1,6 @@
 ---
 name: blindfab
-description: Use whenever the person asks about their BlindFab company or wants something done in BlindFab, such as finding a customer, order, quote, product, stock, invoice, bill, email, text, call, file or note, changing a setting, posting in the books, or setting up a company. Explains how the BlindFab tools fit together, how a change is found, proposed, approved and undone, and what the connection will never do. Read it before the first BlindFab tool call in a conversation.
+description: Use whenever the person asks about their BlindFab company or wants something done in BlindFab, such as finding a customer, order, quote, product, stock, invoice, bill, email, text, call, file or note, changing a setting, posting in the books, changing the company's website, or setting up a company. Explains how the BlindFab tools fit together, how a change is found, proposed, approved and undone, and what the connection will never do. Read it before the first BlindFab tool call in a conversation.
 ---
 
 # Working in BlindFab
@@ -39,9 +39,11 @@ company has not allowed outside AI apps, or the person's role cannot connect one
   returned them.
 - Each result carries a link into BlindFab. Give the person the link when they may want to open the
   record.
-- The company's AI privacy settings decide which kinds of records you can read. If something the
-  person expects is not there, say the company may keep that kind of record out of AI. Never guess
-  at what it says.
+- The company's AI privacy settings can keep some kinds of records out of AI apps. When they do,
+  `search_records` and `read_record` name those kinds in their answer. Never say a privacy setting
+  hid something unless the answer names it: when a record is not found, try other words, or find the
+  change that is about it (`find_actions`) and read today's values with `look_up_action`, naming the
+  record. Never guess at what a record says.
 - `read_stock` reads one product's stock on hand, as its Ownership tab shows it: sealed full units,
   tracked pieces and their measured total. Pass the product's id from a search result.
 - `read_help` answers "how do I…" questions from BlindFab's own Help. Use it when the person wants
@@ -114,6 +116,15 @@ connection offers `find_actions`, it lists the checks and `run_check` runs one b
 Otherwise each check is its own tool whose name starts with "check_", for example
 `check_inventory_over_full_locations`.
 
+## The company's websites
+
+Where the connection offers `list_websites` (Claude), it also works on the company's websites,
+which BlindFab keeps as code. The `websites` skill says how. In short: `list_websites`, then
+`read_website_files` and `search_website_files` to read; `change_website_files` saves the changes
+as a new draft version (the live website does not change); `get_website_preview` and
+`read_website_checks` say how that version looks and what to fix; and `ask_to_publish_website`
+asks a person to publish it. The connection never publishes a website itself.
+
 ## When BlindFab can't do it from here
 
 The changes available grow over time. When no change fits what the person wants, say that
@@ -126,6 +137,7 @@ an Owner or Admin can change roles under **Settings → Roles**.
 ## What the connection never does
 
 - It never permanently deletes anything. Removing a record in BlindFab archives it.
+- It never publishes a website. It can only ask a person in BlindFab to publish one.
 - It never sees, sets or resets passwords.
 - It never works in a company that has turned outside AI apps off, or beyond the person's own
   permissions.

@@ -22,7 +22,8 @@ If several records match, list them briefly and ask which one. If none match, tr
 
 For a question that needs several records ("what did Smith Blinds order this year and what's still
 open"), search more than once, read the records that answer it, and say what you looked at. If the
-company's AI privacy settings keep some kinds of records out, say the answer may be incomplete.
+search answer names kinds of records the company keeps out of AI apps, say the answer may be
+incomplete for those.
 
 ## Changes BlindFab can make from here today
 

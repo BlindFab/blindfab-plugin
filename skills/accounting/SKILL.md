@@ -41,8 +41,29 @@ the changes that exist here.
   proposal summary.
 - **Overdue Invoice Reminders** email customers when they are on. Say so before turning them on.
 
+Some changes take a list of rows: send one object per row with only that change's columns, and
+put everything the person listed in ONE proposal. Every row goes in, or none does.
+
+| Change                                     | Change id                              | What it records                                                  |
+| ------------------------------------------ | -------------------------------------- | ---------------------------------------------------------------- |
+| Journal Entry With Several Lines           | `accounting.journal-entry-lines`       | One balanced entry, one row per account with a debit or a credit |
+| Budget Figures                             | `accounting.budget-figures`            | A budget's figures, one row per account and month                |
+| Enter Several Invoices                     | `accounting.enter-invoices`            | Many one-line invoices, one row per customer and amount          |
+| Enter Several Bills                        | `accounting.enter-bills`               | Many one-line supplier bills                                     |
+| Enter Several Paid Expenses                | `accounting.enter-paid-expenses`       | Bills already paid from a bank, card or cash account             |
+| Add Tasks to the Close Checklist           | `accounting.add-close-checklist-tasks` | Tasks every month's close copies                                 |
+| Map Accounts to Year-End Tax Lines         | `accounting.map-tax-lines`             | Which line of the year-end return each account goes to           |
+| Recurring Journal Entry With Several Lines | `accounting.recurring-entry-lines`     | A balanced entry repeated on a schedule                          |
+
+Many more accounting changes exist (the month's close, budgets, saved reports with their options,
+the cash forecast, sales tax returns, cheques, contractor slips, the cash box, mileage, bank
+reconciliation, past sales, group reporting): find them with
+`find_actions` in the `accounting` module, and look one up before proposing it. Paying a supplier,
+printing a cheque, paying a tax return and sharing the company's books with a group always wait for
+the person's own approval.
+
 ## Reading the books
 
 Search for an invoice, bill, customer or supplier with `search_records` and read it with
-`read_record`. If the company keeps financial records out of AI in its privacy settings, they will
-not be readable here; say so rather than estimating.
+`read_record`. If the search answer says the company keeps financial records out of AI apps, they
+are not readable here; say so rather than estimating.

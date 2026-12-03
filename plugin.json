@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "blindfab",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Work in your BlindFab company from ChatGPT or Codex: find customers, orders, products, stock, invoices, emails and files, and propose changes you approve in the chat, with Undo and full history in BlindFab.",
   "author": {
     "name": "BlindFab",
